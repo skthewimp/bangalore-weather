@@ -60,7 +60,9 @@ summer_daily <- summer %>%
 
 The most common claim on Twitter: "it used to never cross 35, now it does all the time." Let's check.
 
-```{r summer-highs-trend, fig.width=10, fig.height=5}
+```{r summer-highs-trend}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   summarise(
     MeanHigh = mean(High),
@@ -110,7 +112,9 @@ The average summer afternoon is warming at about +0.1 C per decade. That's real 
 
 The number of days crossing 35 C tells a sharper story.
 
-```{r extreme-days, fig.width=10, fig.height=5}
+```{r extreme-days}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   summarise(
     Above35 = sum(High >= 35),
@@ -145,7 +149,9 @@ extreme_counts %>%
 
 Here's what people might actually be responding to - even if they describe it as "hotter summers." You feel heat not just at 3 PM, but when you can't cool down at night.
 
-```{r summer-nights, fig.width=10, fig.height=5}
+```{r summer-nights}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   summarise(MeanLow = mean(Low), .by = Year) ->
   yearly_lows
@@ -186,7 +192,9 @@ yearly_lows %>%
 
 Let's put both on the same chart to make the asymmetry visible.
 
-```{r afternoon-vs-night, fig.width=10, fig.height=5}
+```{r afternoon-vs-night}
+#| fig-width: 10
+#| fig-height: 5
 summer %>%
   mutate(
     TimeSlot = case_when(
@@ -240,7 +248,9 @@ slot_yearly %>%
 
 One bad day is an anecdote. A streak of bad days is what makes summers feel unbearable.
 
-```{r heat-streaks, fig.width=10, fig.height=5}
+```{r heat-streaks}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   arrange(Year, Date) %>%
   group_by(Year) %>%
@@ -285,7 +295,9 @@ streaks %>%
 
 How does a "typical summer day" in the 1980s compare to one now, hour by hour?
 
-```{r diurnal-shift, fig.width=10, fig.height=5}
+```{r diurnal-shift}
+#| fig-width: 10
+#| fig-height: 5
 summer %>%
   mutate(
     Era = case_when(
@@ -350,7 +362,9 @@ p1 + p2 +
 
 ## Month-by-month: which summer month is warming fastest?
 
-```{r monthly-trend, fig.width=10, fig.height=7}
+```{r monthly-trend}
+#| fig-width: 10
+#| fig-height: 7
 summer_daily %>%
   mutate(Month = month(Date)) %>%
   summarise(
@@ -412,7 +426,9 @@ knitr::kable(slope_table, caption = "Warming rate per decade, by month and metri
 
 If nights warm faster than days, the gap between daily high and daily low should be narrowing. This is a classic urban heat island signature.
 
-```{r diurnal-range, fig.width=10, fig.height=5}
+```{r diurnal-range}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   mutate(Range = High - Low) %>%
   summarise(MeanRange = mean(Range), .by = Year) ->
@@ -450,7 +466,9 @@ yearly_range %>%
 
 2024 stands out in every metric. Let's see what made it special.
 
-```{r year-2024, fig.width=12, fig.height=6}
+```{r year-2024}
+#| fig-width: 12
+#| fig-height: 6
 # Daily highs in 2024 vs historical envelope
 summer_daily %>%
   mutate(DOY = yday(Date)) %>%
@@ -514,7 +532,9 @@ envelope_data %>%
 
 Another way to measure heat: not just the peak, but how long it stays hot.
 
-```{r hours-above-30, fig.width=10, fig.height=5}
+```{r hours-above-30}
+#| fig-width: 10
+#| fig-height: 5
 summer %>%
   mutate(Above30 = Temp >= 30) %>%
   summarise(HoursAbove30 = sum(Above30), .by = c(Date, Year)) %>%
@@ -554,7 +574,9 @@ hours_above %>%
 
 Below 20 C on a summer night was common in the 1980s. Now it's rare.
 
-```{r cool-nights-disappearing, fig.width=10, fig.height=5}
+```{r cool-nights-disappearing}
+#| fig-width: 10
+#| fig-height: 5
 summer_daily %>%
   summarise(
     NightsBelow20 = sum(Low < 20),

@@ -63,7 +63,9 @@ blrTemp %>%
 
 First, the basic question: what does the diurnal cycle look like in each season?
 
-```{r hourly-season-avg, fig.width=10, fig.height=5}
+```{r hourly-season-avg}
+#| fig-width: 10
+#| fig-height: 5
 blrTemp %>%
   summarise(
     MeanTemp = mean(Temp),
@@ -110,7 +112,9 @@ hourly_season %>%
 
 At which hour of the day is the gap between the hottest season (Feb-Apr) and winter (Dec-Jan) the largest?
 
-```{r summer-winter-gap, fig.width=10, fig.height=5}
+```{r summer-winter-gap}
+#| fig-width: 10
+#| fig-height: 5
 hourly_season %>%
   filter(Season %in% c("Hot/dry", "Winter")) %>%
   pivot_wider(names_from = Season, values_from = MeanTemp) %>%
@@ -159,7 +163,9 @@ sw_gap %>%
 
 Is the summer-winter contrast shrinking or growing? Let's check by decade.
 
-```{r gap-by-decade, fig.width=12, fig.height=6}
+```{r gap-by-decade}
+#| fig-width: 12
+#| fig-height: 6
 blrTemp %>%
   mutate(
     Decade = paste0(floor(Year / 10) * 10, "s")
@@ -205,7 +211,9 @@ gap_decades %>%
 
 Let's pick a few representative hours and see how temperature at those hours varies month by month. This shows which hours "feel" the seasons most.
 
-```{r monthly-by-hour, fig.width=12, fig.height=7}
+```{r monthly-by-hour}
+#| fig-width: 12
+#| fig-height: 7
 key_hours <- c(6, 10, 14, 18, 22)
 
 blrTemp %>%
@@ -255,7 +263,9 @@ monthly_hour %>%
 
 Instead of just summer vs winter, let's look at the full range (max month avg - min month avg) at each hour.
 
-```{r annual-range-by-hour, fig.width=10, fig.height=5}
+```{r annual-range-by-hour}
+#| fig-width: 10
+#| fig-height: 5
 blrTemp %>%
   summarise(
     MeanTemp = mean(Temp),
@@ -311,7 +321,9 @@ hour_range %>%
 
 A full picture - average temperature at every hour-month combination.
 
-```{r heatmap, fig.width=10, fig.height=6}
+```{r heatmap}
+#| fig-width: 10
+#| fig-height: 6
 blrTemp %>%
   summarise(
     MeanTemp = mean(Temp),
@@ -344,7 +356,9 @@ blrTemp %>%
 
 The warming trend might not be uniform across the day. Let's check the decadal trend at each hour.
 
-```{r warming-by-hour, fig.width=12, fig.height=6}
+```{r warming-by-hour}
+#| fig-width: 12
+#| fig-height: 6
 blrTemp %>%
   filter(Year >= 1981, Year <= 2025) %>%
   summarise(
@@ -402,7 +416,9 @@ warming_rates %>%
 
 One of the most noticed effects in tropical cities - nighttime minimum temperatures creeping up. Let's look at winter nights specifically.
 
-```{r winter-night-trend, fig.width=10, fig.height=5}
+```{r winter-night-trend}
+#| fig-width: 10
+#| fig-height: 5
 blrTemp %>%
   filter(Season == "Winter", Hour %in% c(3, 4, 5, 6)) %>%
   summarise(
